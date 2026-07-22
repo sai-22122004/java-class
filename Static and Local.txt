@@ -1,0 +1,110 @@
+package com;
+
+public class Employee {
+	int employeeId;
+	String name;
+	int age;
+	double salary;
+	//when we declare it with the static all objects refers to the same value
+	//suppose if the company name is similar to all so that we don't want to waste
+	//memory so we can declare it with the static 
+	//else it can take the memory when the object is created so it can take the memory every time
+	//for char 2 bytes of memory is required so every time when the obj is created it can 2+2+...
+	//so we want avoid that. we can use the static variable.
+	/* static variables are declared inside class and outside methods
+	 * stored in method area.
+	 * declare it with the static.
+	 * memory is assigned while the class is being loaded.
+	 * .class -> JVM -> .clss
+	 * Accessed using the class name only.
+	 * by this static variable the memory will be decreased. 
+	 * here, static variable can be accessed with the obj and class name.
+	 * you can access the static variable only without any class name.
+	 * if you want to access the static variable from another class you want call with the classname.variable
+	 * Lastly,when to use this all methods want to access the common variable in that time we can use that static keyword variable.
+	 */
+	static String companyName;
+	public Employee(int empId, String empName, int empAge, double empSalary, String comName) {
+		employeeId=empId;
+		name=empName;
+		age=empAge;
+		salary=empSalary;
+		companyName=comName;
+	}
+	public Employee() {
+		
+	}
+
+}
+
+/*Local Methods:
+ * Inside a method/Constructor is called as local variables.
+ * constructor is nothing but a method.
+ * Stored in stack area.(when the method was called it can allocate the stack memory allocation when it is executed the memory will be vanished.)
+ * When we again call the method it can reinitialize the memory.
+ * Instance variable can be accessed with in the local area also and if it is in the same class we can access directly.if it if form another class we can access with the object name.
+ * same class lo vunna instance variable same instance method lo without object tho kuda access cheyavachu.
+ * we cannot directly access within the static method wihtout the obj.
+ * there is no default value in the local variable.
+ * (This is the interview question). local variables ki value assign cheyakunda access cheyalemu. kachitanga value assign cheyali.lekatpothe showing error.
+ *  
+ */
+
+
+
+
+//Test1.java
+
+
+
+package com;
+
+public class Test1 {
+	public static void main(String[] args) {
+		Employee emp1=new Employee();
+		emp1.employeeId=1;
+		emp1.name="fayaz";
+		emp1.salary=10000;
+		emp1.age=20;
+		Employee.companyName="FLM";
+		
+		Employee emp2=new Employee();
+		emp2.employeeId=2;
+		emp2.name="siddhu";
+		emp2.salary=100000;
+		emp2.age=25;
+		Employee.companyName="FLM";
+		
+		Employee emp3= new Employee();
+		emp3.employeeId=3;
+		emp3.name="roy";
+		emp3.salary=1000000;
+		emp3.age=28;
+		Employee.companyName="FLM";
+		
+		System.out.println(emp1.name);
+		System.out.println(emp1.salary);
+		System.out.println(Employee.companyName);
+		System.out.println(emp2.name);
+		System.out.println(emp2.salary);
+		System.out.println(Employee.companyName);
+		System.out.println(emp3.employeeId);
+		System.out.println(emp3.name);
+		System.out.println(Employee.companyName);
+		// here we can create the object for this.
+		Test1 obj=new Test1();
+		obj.sum();
+		obj.sub();
+	}
+  public void sum() {
+		int a=10;
+		System.out.println(a);
+	}
+      void sub() {
+    	  int b=20;
+    	  System.out.println(b);
+      }
+
+}
+
+
